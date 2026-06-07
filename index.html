@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ost Cafe — 511 Grand St, NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0d0d0d;
+  --white:#f7f3ee;
+  --tan:#e8dcc8;
+  --rust:#b94a2c;
+  --warm:#c8a882;
+  --mid:#6b5c4e;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--black);font-family:'DM Sans',sans-serif;cursor:none;}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:10px;height:10px;
+  background:var(--rust);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.15s ease;
+  mix-blend-mode:multiply;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid var(--rust);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9998;
+  transition:transform 0.4s ease, width 0.3s, height 0.3s;
+  mix-blend-mode:multiply;
+  transform:translate(-13px,-13px);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 3rem;
+  mix-blend-mode:normal;
+}
+nav.scrolled{background:var(--white);border-bottom:1px solid rgba(0,0,0,0.08);}
+.nav-logo{
+  font-family:'Anton',sans-serif;
+  font-size:1.6rem;letter-spacing:0.05em;
+  color:var(--black);text-decoration:none;
+}
+.nav-right{display:flex;align-items:center;gap:2.5rem;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:0.75rem;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--black);text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--rust);}
+.nav-badge{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.5rem 1.2rem;
+  border:1.5px solid var(--black);
+  color:var(--black);text-decoration:none;
+  transition:all 0.25s;
+}
+.nav-badge:hover{background:var(--black);color:var(--white);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--black);
+  position:relative;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 3rem 4rem;
+  overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-52%);
+  font-family:'Anton',sans-serif;
+  font-size:clamp(10rem,22vw,22rem);
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.06);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:-0.02em;
+  user-select:none;
+}
+.hero-top{
+  position:absolute;
+  top:2rem;left:3rem;right:3rem;
+  display:flex;justify-content:space-between;
+  align-items:flex-start;
+  padding-top:5rem;
+}
+.hero-location{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:rgba(255,255,255,0.4);
+}
+.hero-rating{
+  text-align:right;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:rgba(255,255,255,0.4);
+}
+.hero-rating strong{
+  display:block;
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;font-weight:400;
+  color:var(--warm);letter-spacing:0;
+}
+.hero-main{
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--rust);
+  margin-bottom:1.2rem;
+}
+.hero-h1{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(4rem,10vw,9rem);
+  color:var(--white);
+  line-height:0.92;
+  letter-spacing:-0.01em;
+  margin-bottom:2.5rem;
+}
+.hero-h1 em{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  color:var(--warm);
+  font-weight:400;
+}
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:2rem;
+}
+.hero-desc{
+  font-size:1rem;color:rgba(255,255,255,0.45);
+  max-width:340px;line-height:1.65;font-weight:300;
+}
+.hero-cta-group{display:flex;gap:1rem;align-items:center;}
+.btn-primary{
+  padding:1rem 2.5rem;
+  background:var(--rust);color:var(--white);
+  font-size:0.78rem;font-weight:500;letter-spacing:0.16em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all 0.25s;
+  display:inline-block;
+}
+.btn-primary:hover{background:#a03d22;transform:translateY(-2px);}
+.btn-ghost{
+  padding:1rem 2rem;
+  border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);
+  font-size:0.78rem;font-weight:500;letter-spacing:0.16em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all 0.25s;
+  display:inline-block;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);color:var(--white);}
+.scroll-hint{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:rgba(255,255,255,0.2);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.2),transparent);
+  animation:scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.2);}}
+
+/* TICKER */
+.ticker{
+  background:var(--rust);
+  padding:0.9rem 0;
+  overflow:hidden;white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;gap:4rem;
+  animation:ticker 18s linear infinite;
+}
+.ticker-item{
+  font-family:'Anton',sans-serif;
+  font-size:0.85rem;letter-spacing:0.12em;
+  color:var(--white);text-transform:uppercase;
+}
+.ticker-dot{color:rgba(255,255,255,0.4);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ABOUT */
+.about{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:80vh;
+}
+.about-left{
+  background:var(--tan);
+  padding:6rem 4rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.about-right{
+  background:var(--black);
+  padding:6rem 4rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.label{
+  font-size:0.68rem;font-weight:500;letter-spacing:0.28em;
+  text-transform:uppercase;color:var(--mid);
+  margin-bottom:1rem;
+}
+.label-light{color:rgba(255,255,255,0.3);}
+.big-heading{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  line-height:0.95;letter-spacing:-0.01em;
+  color:var(--black);
+}
+.big-heading em{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-weight:400;
+  color:var(--rust);
+}
+.about-body{
+  font-size:1.05rem;line-height:1.75;
+  color:var(--mid);font-weight:300;
+  max-width:420px;
+}
+.stat-row{
+  display:flex;gap:3rem;margin-top:1rem;
+}
+.stat{border-top:2px solid var(--rust);padding-top:1rem;}
+.stat-num{
+  font-family:'Anton',sans-serif;
+  font-size:2.5rem;color:var(--black);letter-spacing:-0.02em;
+}
+.stat-label{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--mid);margin-top:0.2rem;
+}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:0;}
+.about-list li{
+  padding:1.1rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.about-list li:first-child{border-top:1px solid rgba(255,255,255,0.06);}
+.li-label{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(255,255,255,0.3);
+}
+.li-val{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1rem;color:var(--white);
+}
+
+/* MENU */
+.menu{padding:7rem 3rem;background:var(--white);}
+.menu-top{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4rem;flex-wrap:wrap;gap:2rem;
+}
+.menu-heading{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(3rem,7vw,6rem);
+  line-height:0.9;letter-spacing:-0.02em;
+  color:var(--black);
+}
+.menu-heading em{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-weight:400;color:var(--rust);
+}
+.menu-note{
+  font-size:0.82rem;color:var(--mid);
+  text-align:right;line-height:1.6;max-width:220px;
+}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,0.08);}
+.menu-col{background:var(--white);padding:2.5rem 2rem;}
+.menu-col-head{
+  display:flex;align-items:center;gap:0.8rem;
+  margin-bottom:2rem;padding-bottom:1.2rem;
+  border-bottom:2px solid var(--black);
+}
+.menu-col-icon{font-size:1.2rem;}
+.menu-col-title{
+  font-family:'Anton',sans-serif;
+  font-size:1rem;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--black);
+}
+.menu-items{list-style:none;display:flex;flex-direction:column;}
+.menu-items li{
+  padding:0.65rem 0;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  font-size:0.95rem;color:var(--mid);font-weight:300;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.menu-items li:last-child{border-bottom:none;}
+.badge-hot{
+  font-size:0.6rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;background:var(--rust);
+  color:var(--white);padding:0.2rem 0.5rem;
+}
+.menu-footer{
+  margin-top:1px;background:var(--black);
+  padding:2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.menu-footer-text{
+  font-size:0.85rem;color:rgba(255,255,255,0.5);font-weight:300;
+}
+.menu-footer-text strong{color:var(--warm);}
+.alt-milk{
+  display:flex;gap:1rem;
+}
+.milk-tag{
+  font-size:0.68rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;color:rgba(255,255,255,0.4);
+  padding:0.4rem 0.9rem;border:1px solid rgba(255,255,255,0.1);
+}
+
+/* EXPERIENCE SECTION */
+.exp{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--tan);
+}
+.exp-left{
+  padding:6rem 4rem;
+  border-right:1px solid rgba(0,0,0,0.08);
+}
+.exp-right{padding:6rem 4rem;}
+.exp-heading{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  line-height:0.95;letter-spacing:-0.01em;
+  color:var(--black);margin-bottom:3rem;
+}
+.exp-heading em{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-weight:400;color:var(--rust);
+}
+.exp-cards{display:flex;flex-direction:column;gap:0;}
+.exp-card{
+  padding:1.5rem 0;
+  border-bottom:1px solid rgba(0,0,0,0.1);
+  display:flex;gap:1.5rem;align-items:flex-start;
+}
+.exp-card:first-child{border-top:1px solid rgba(0,0,0,0.1);}
+.exp-num{
+  font-family:'Anton',sans-serif;
+  font-size:0.85rem;color:var(--rust);
+  min-width:28px;margin-top:2px;
+}
+.exp-title{
+  font-size:0.82rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--black);
+  margin-bottom:0.4rem;
+}
+.exp-desc{font-size:0.88rem;color:var(--mid);line-height:1.6;font-weight:300;}
+.review-stack{display:flex;flex-direction:column;gap:1.5rem;}
+.review-card{
+  background:var(--white);
+  padding:2rem;
+  position:relative;
+}
+.review-quote{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1.05rem;
+  color:var(--black);line-height:1.65;
+  margin-bottom:1rem;
+}
+.review-meta{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.review-stars{color:var(--rust);font-size:0.75rem;letter-spacing:0.1em;}
+.review-source{
+  font-size:0.65rem;font-weight:500;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(0,0,0,0.3);
+}
+
+/* VISIT */
+.visit{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--black);
+  min-height:70vh;
+}
+.visit-left{
+  padding:6rem 4rem;
+  border-right:1px solid rgba(255,255,255,0.06);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.visit-right{padding:6rem 4rem;}
+.visit-heading{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  color:var(--white);line-height:0.92;
+  letter-spacing:-0.01em;margin-bottom:3rem;
+}
+.visit-heading em{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-weight:400;color:var(--warm);
+}
+.hours-block{display:flex;flex-direction:column;gap:0;}
+.hours-row{
+  display:flex;justify-content:space-between;
+  padding:1.1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.hours-day{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(255,255,255,0.3);
+}
+.hours-time{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1rem;color:var(--white);
+}
+.contact-stack{display:flex;flex-direction:column;gap:0;}
+.contact-row{
+  padding:1.4rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.contact-row:first-child{border-top:1px solid rgba(255,255,255,0.06);}
+.c-label{
+  font-size:0.62rem;font-weight:500;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--rust);margin-bottom:0.4rem;
+}
+.c-val{
+  font-size:0.95rem;color:var(--white);font-weight:300;line-height:1.5;
+}
+.c-val a{color:inherit;text-decoration:none;transition:color 0.2s;}
+.c-val a:hover{color:var(--warm);}
+.social-row{
+  display:flex;gap:1rem;margin-top:2.5rem;
+}
+.soc-btn{
+  padding:0.85rem 2rem;
+  border:1px solid rgba(255,255,255,0.15);
+  font-size:0.72rem;font-weight:500;letter-spacing:0.16em;
+  text-transform:uppercase;color:rgba(255,255,255,0.5);
+  text-decoration:none;transition:all 0.25s;
+}
+.soc-btn:hover{border-color:var(--rust);color:var(--white);background:var(--rust);}
+.access-note{
+  margin-top:2.5rem;
+  padding:1.2rem;
+  border-left:2px solid var(--rust);
+  background:rgba(185,74,44,0.06);
+}
+.access-note p{
+  font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.6;font-weight:300;
+}
+.pay-row{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.5rem;}
+.pay-tag{
+  font-size:0.65rem;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;
+  padding:0.5rem 1rem;
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.35);
+}
+
+/* MAP BLOCK */
+.map-block{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:2.5rem;margin-top:2.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.map-address{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1.1rem;color:var(--white);
+}
+.map-link{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--rust);text-decoration:none;
+  transition:gap 0.2s;
+}
+.map-link:hover{gap:0.9rem;}
+
+/* FOOTER */
+footer{
+  background:var(--rust);
+  padding:2.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.footer-logo{
+  font-family:'Anton',sans-serif;
+  font-size:1.8rem;letter-spacing:0.04em;color:var(--white);
+}
+.footer-mid{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(255,255,255,0.6);
+  text-align:center;
+}
+.footer-right{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;color:rgba(255,255,255,0.5);
+  text-align:right;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{padding:0 1.5rem 3rem;}
+  .hero-top{left:1.5rem;right:1.5rem;}
+  .hero-h1{font-size:clamp(3rem,14vw,5rem);}
+  .about,.exp,.visit{grid-template-columns:1fr;}
+  .about-right,.exp-right,.visit-right{border-top:1px solid rgba(255,255,255,0.06);}
+  .about-left,.about-right,.exp-left,.exp-right,.visit-left,.visit-right{padding:4rem 2rem;}
+  .menu{padding:5rem 1.5rem;}
+  .menu-cols{grid-template-columns:1fr;}
+  footer{padding:2rem 1.5rem;flex-direction:column;text-align:center;}
+  .footer-right{text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">OST CAFE</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#exp">Experience</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="tel:+15168084764" class="nav-badge">Call Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">OST</div>
+  <div class="hero-top">
+    <p class="hero-location">511 Grand St · Lower East Side · New York</p>
+    <div class="hero-rating">
+      <strong>4.4★</strong>
+      222 Reviews on Google
+    </div>
+  </div>
+  <div class="hero-main">
+    <p class="hero-eyebrow">Vienna · Bohemia · New York City</p>
+    <h1 class="hero-h1">YOUR<br>NEIGHBORHOOD<br><em>Retreat.</em></h1>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-desc">A cozy corner of the Lower East Side bringing the warmth of old Bohemian coffee culture to New York — one perfect cup at a time.</p>
+    <div class="hero-cta-group">
+      <a href="#menu" class="btn-primary">See the Menu</a>
+      <a href="#visit" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Espresso</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Cold Brew</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Fresh Scones Daily</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Dog Friendly</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Free Wi-Fi</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">PT's Coffee Roasters</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Open 7 Days</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Dine-In & Takeout</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Espresso</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Cold Brew</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Fresh Scones Daily</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Dog Friendly</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Free Wi-Fi</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">PT's Coffee Roasters</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Open 7 Days</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Dine-In & Takeout</span><span class="ticker-dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div>
+      <p class="label">Who We Are</p>
+      <h2 class="big-heading">A Taste of<br><em>Old Vienna</em><br>in the LES.</h2>
+    </div>
+    <div>
+      <p class="about-body">Ost Cafe is a small, intentional space — 14 seats, great coffee, and a soundtrack that earns its own reviews. Inspired by the slow, communal rhythm of Viennese coffee houses, we've carved out a corner of Grand Street where you're always welcome to stay a while.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">14</div>
+          <div class="stat-label">Cozy Seats</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.4★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">222</div>
+          <div class="stat-label">Happy Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <p class="label label-light">The Details</p>
+    <ul class="about-list">
+      <li>
+        <span class="li-label">Seating</span>
+        <span class="li-val">14 indoor + front bench</span>
+      </li>
+      <li>
+        <span class="li-label">Service</span>
+        <span class="li-val">Dine-in & Takeout</span>
+      </li>
+      <li>
+        <span class="li-label">Wi-Fi</span>
+        <span class="li-val">Free & fast</span>
+      </li>
+      <li>
+        <span class="li-label">Dogs</span>
+        <span class="li-val">Very welcome</span>
+      </li>
+      <li>
+        <span class="li-label">Reservations</span>
+        <span class="li-val">Walk-ins only</span>
+      </li>
+      <li>
+        <span class="li-label">Payment</span>
+        <span class="li-val">Card & Apple Pay</span>
+      </li>
+      <li>
+        <span class="li-label">Delivery</span>
+        <span class="li-val">Not available</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-top">
+    <div>
+      <p class="label">What We Serve</p>
+      <h2 class="menu-heading">Our<br><em>Menu.</em></h2>
+    </div>
+    <p class="menu-note">Dairy alternatives available on all drinks: Soy · Almond · Oat</p>
+  </div>
+  <div class="menu-cols">
+    <div class="menu-col">
+      <div class="menu-col-head">
+        <span class="menu-col-icon">☕</span>
+        <span class="menu-col-title">Espresso</span>
+      </div>
+      <ul class="menu-items">
+        <li>Espresso</li>
+        <li>Macchiato</li>
+        <li>Cortado</li>
+        <li>Cappuccino</li>
+        <li>Latte</li>
+        <li>Americano</li>
+        <li>Mocha</li>
+      </ul>
+    </div>
+    <div class="menu-col">
+      <div class="menu-col-head">
+        <span class="menu-col-icon">🧊</span>
+        <span class="menu-col-title">Slow Bar</span>
+      </div>
+      <ul class="menu-items">
+        <li>Cold Brew <span class="badge-hot">Fan Fav</span></li>
+        <li>French Press Coffee</li>
+        <li>Hot Teas (Selection)</li>
+      </ul>
+    </div>
+    <div class="menu-col">
+      <div class="menu-col-head">
+        <span class="menu-col-icon">🥐</span>
+        <span class="menu-col-title">Pastries</span>
+      </div>
+      <ul class="menu-items">
+        <li>Chai Spice Scone</li>
+        <li>Orange Choc Cranberry Scone</li>
+        <li>Double Choc Biscotti</li>
+        <li>Almond Choc Croissant</li>
+        <li>Oatmeal Cookies</li>
+        <li>Sweet Glazed Treats</li>
+      </ul>
+    </div>
+  </div>
+  <div class="menu-footer">
+    <p class="menu-footer-text">Beans by <strong>PT's Coffee Roasting Co.</strong> — premium specialty roasters.</p>
+    <div class="alt-milk">
+      <span class="milk-tag">Soy</span>
+      <span class="milk-tag">Almond</span>
+      <span class="milk-tag">Oat</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp" id="exp">
+  <div class="exp-left">
+    <h2 class="exp-heading">The<br>Ost<br><em>Experience.</em></h2>
+    <div class="exp-cards">
+      <div class="exp-card">
+        <span class="exp-num">01</span>
+        <div>
+          <p class="exp-title">Free Strong Wi-Fi</p>
+          <p class="exp-desc">Great for remote work. No outlets available — come charged up. Password from staff.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-num">02</span>
+        <div>
+          <p class="exp-title">Dog Friendly</p>
+          <p class="exp-desc">Your dog is genuinely welcome — inside and out front on the bench.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-num">03</span>
+        <div>
+          <p class="exp-title">Killer Soundtrack</p>
+          <p class="exp-desc">Soft classical to barista sing-alongs. The music is half the experience.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-num">04</span>
+        <div>
+          <p class="exp-title">No Table Service</p>
+          <p class="exp-desc">Order at the counter. No reservations, no fuss. Just good coffee.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="exp-right">
+    <p class="label" style="margin-bottom:2rem;">What People Say</p>
+    <div class="review-stack">
+      <div class="review-card">
+        <p class="review-quote">"A neighborhood gift. The baristas are incredibly warm, and it's the perfect place to sit quietly, listen to great music, and work."</p>
+        <div class="review-meta">
+          <span class="review-stars">★★★★★</span>
+          <span class="review-source">Via Yelp</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">"Hands down some of the best cold brew in NYC, paired with incredible homemade glazed scones. A hidden gem."</p>
+        <div class="review-meta">
+          <span class="review-stars">★★★★★</span>
+          <span class="review-source">Via Yelp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-left">
+    <div>
+      <p class="label label-light">Hours</p>
+      <h2 class="visit-heading">Come<br><em>Find Us.</em></h2>
+      <div class="hours-block">
+        <div class="hours-row">
+          <span class="hours-day">Mon – Fri</span>
+          <span class="hours-time">7:30 AM – 3:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sat – Sun</span>
+          <span class="hours-time">8:00 AM – 3:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="label label-light" style="margin-bottom:1rem;">We Accept</p>
+      <div class="pay-row">
+        <span class="pay-tag">Credit Card</span>
+        <span class="pay-tag">Debit Card</span>
+        <span class="pay-tag">Apple Pay</span>
+        <span class="pay-tag">NFC</span>
+      </div>
+      <div class="access-note" style="margin-top:2rem;">
+        <p>♿ Please note: there is a physical step at the entrance. The space is not fully wheelchair accessible.</p>
+      </div>
+    </div>
+  </div>
+  <div class="visit-right">
+    <p class="label label-light">Contact</p>
+    <div class="contact-stack">
+      <div class="contact-row">
+        <p class="c-label">Address</p>
+        <p class="c-val">511 Grand St, New York, NY 10002<br>Lower East Side, Manhattan</p>
+      </div>
+      <div class="contact-row">
+        <p class="c-label">Phone</p>
+        <p class="c-val"><a href="tel:+15168084764">+1 516-808-4764</a></p>
+      </div>
+      <div class="contact-row">
+        <p class="c-label">Email</p>
+        <p class="c-val"><a href="mailto:info@ostcafenyc.com">info@ostcafenyc.com</a></p>
+      </div>
+    </div>
+    <div class="map-block">
+      <p class="map-address">511 Grand St, New York, NY 10002</p>
+      <a href="https://maps.google.com/?q=Ost+Cafe+511+Grand+St+New+York" target="_blank" class="map-link">Open in Google Maps →</a>
+    </div>
+    <div class="social-row">
+      <a href="https://instagram.com/ostcafenyc" target="_blank" class="soc-btn">Instagram</a>
+      <a href="https://facebook.com/ostcafenyc" target="_blank" class="soc-btn">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OST CAFE</div>
+  <div class="footer-mid">511 Grand St · Lower East Side · New York, NY 10002</div>
+  <div class="footer-right">© 2026 Ost Cafe NYC<br>All Rights Reserved</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.transform=`translate(${mx-5}px,${my-5}px)`;
+});
+function animateRing(){
+  rx+=(mx-rx-18)*0.12;
+  ry+=(my-ry-18)*0.12;
+  ring.style.transform=`translate(${rx}px,${ry}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.menu-col,.exp-card,.review-card,.contact-row,.stat').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
